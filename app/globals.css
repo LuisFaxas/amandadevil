@@ -1,0 +1,120 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0b0b0c;
+  --color-surface: #131315;
+  --color-line: #2a2a2d;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: #f0e8dc;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 5%, rgba(168, 50, 74, 0.07), transparent 45%),
+    radial-gradient(circle at 85% 95%, rgba(201, 169, 110, 0.05), transparent 45%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+@layer components {
+  .editorial-heading {
+    @apply font-serif uppercase tracking-editorial text-xs text-ash;
+  }
+  .display-serif {
+    @apply font-serif italic;
+  }
+  .panel {
+    @apply bg-smoke/80 border border-graphite/80 rounded-sm backdrop-blur-sm;
+  }
+  .panel-pad {
+    @apply p-5 md:p-6;
+  }
+  .hairline {
+    @apply border-graphite/70;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium uppercase tracking-editorial border border-graphite text-pearl/90 hover:border-gilt/70 hover:text-gilt transition-colors duration-150 rounded-sm;
+  }
+  .btn-primary {
+    @apply bg-pearl text-ink border-pearl hover:bg-gilt hover:border-gilt hover:text-ink;
+  }
+  .btn-danger {
+    @apply border-burgundy/60 text-rouge hover:bg-burgundy/20 hover:border-rouge hover:text-pearl;
+  }
+  .btn-ghost {
+    @apply border-transparent hover:border-graphite text-ash hover:text-pearl;
+  }
+  .input,
+  .textarea,
+  .select {
+    @apply w-full bg-ink/80 border border-graphite text-pearl placeholder:text-ash/60 focus:border-gilt focus:outline-none px-3 py-2 text-sm rounded-sm transition-colors;
+  }
+  .textarea {
+    @apply min-h-[100px] leading-relaxed font-serif text-base;
+  }
+  .label {
+    @apply editorial-heading mb-1 block;
+  }
+  .tag {
+    @apply inline-block text-[10px] uppercase tracking-editorial border border-graphite px-2 py-0.5 text-ash rounded-sm;
+  }
+  .tag-gilt {
+    @apply border-gilt/60 text-gilt;
+  }
+  .tag-burgundy {
+    @apply border-rouge/60 text-rouge;
+  }
+  .tag-pearl {
+    @apply border-pearl/40 text-pearl;
+  }
+  .tag-ash {
+    @apply border-ash/40 text-ash;
+  }
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-graphite to-transparent my-6;
+  }
+  .grid-card {
+    @apply panel panel-pad transition-all duration-200 hover:border-gilt/40 hover:shadow-editorial cursor-pointer;
+  }
+  .stat-card {
+    @apply panel panel-pad;
+  }
+}
+
+/* Custom scrollbar for that editorial feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3d;
+}
+
+/* Make number inputs less ugly */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
