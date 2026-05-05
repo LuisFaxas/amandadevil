@@ -63,7 +63,25 @@ No external database. No paid APIs. The only network call at runtime is to
 Google Fonts for the editorial typography (you can self-host the fonts if you
 want full offline).
 
-## Run it locally
+## Use it from your browser (no install)
+
+The repo ships with a GitHub Actions workflow that builds the app as a fully
+static site and publishes it to GitHub Pages on every push.
+
+**One-time setup (takes ~10 seconds in your browser):**
+
+1. Open the repo's **Settings → Pages** on GitHub.
+2. Under **Source**, choose **GitHub Actions**.
+3. Save. The first deploy starts automatically; watch it in the **Actions**
+   tab. When it's green, your live site is at:
+
+   **`https://luisfaxas.github.io/amandadevil/`**
+
+That URL works on iPad, phone, anything — no install required. State is
+persisted to your browser's `localStorage`, so each device keeps its own
+copy of the project.
+
+## Run it locally (optional)
 
 ```bash
 # 1. Install dependencies
